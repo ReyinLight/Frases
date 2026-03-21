@@ -1,4 +1,4 @@
-package com.reyin.Frases.Filosoficas.controtlador;
+package com.reyin.Frases.Filosoficas.controlador;
 
 import com.reyin.Frases.Filosoficas.modelo.Frase;
 import com.reyin.Frases.Filosoficas.servicio.FraseService;

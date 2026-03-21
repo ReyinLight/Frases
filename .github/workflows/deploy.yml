@@ -1,0 +1,50 @@
+name: Build health repo
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  Construccion:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configurar java prro
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Dar permisos a mvnw OTRA VEZ!!!
+        run: chmod +x ./mvnw
+
+      - name: Compilacion extrema
+        run: ./mvnw clean package -DskipTest
+
+      - name: enviar Artifact al NAS-MAMALON
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-jar
+          path: target/*.jar
+
+  Deploy:
+    needs: Construccion
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Descargar JAR construiro en GITHUB
+        uses: actions/download-artifact@v4
+        with:
+          name: app-jar
+          path: target/
+
+      - name: Construir imagen Docker
+        run: sudo docker build -t health-repo:latest .
+
+      - name: Desplegar TODO ALV
+        run: |
+          sudo docker stop health-repo 2>/dev/null || true
+          sudo docker rm health-repo 2>/dev/null || true
+          sudo docker run -d --name health-repo --restart unless-stopped -p 8082:8080 health-repo:latest
