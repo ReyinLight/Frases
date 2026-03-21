@@ -20,7 +20,7 @@ jobs:
         run: chmod +x ./mvnw
 
       - name: Compilacion extrema
-        run: ./mvnw clean package -DskipTest
+        run: ./mvnw clean package -DskipTests
 
       - name: enviar Artifact al NAS-MAMALON
         uses: actions/upload-artifact@v4
